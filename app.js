@@ -260,6 +260,41 @@ const projects = [
         desc: 'Hasil pengelompokan algoritma yang membedakan film menjadi segmen komersial: kelompok film laris dunia, film festival bermutu, dan film dengan risiko investasi tinggi.'
       }
     ]
+  },
+  {
+    id: 'web-multiview',
+    category: 'web',
+    categoryLabel: 'Full-Stack Web & Streaming',
+    year: '2026',
+    title: 'Platform Web Multi-View Live Streaming (IDN Live & SHOWROOM)',
+    subtitle: 'Aplikasi Web Full-Stack Real-Time Multi-Screen Player, Integrasi API, & Proxy Server',
+    summary: 'Merancang dan membangun aplikasi web full-stack untuk memantau dan memutar hingga 10 siaran langsung IDN Live dan SHOWROOM secara bersamaan dalam satu layar, lengkap dengan deteksi live otomatis, kontrol audio independen, dan server proxy khusus.',
+    tags: ['Node.js', 'Express.js', 'HLS.js', 'GraphQL & REST API', 'Tailwind CSS', 'Vercel'],
+    problem: 'Menonton banyak siaran langsung secara bersamaan dari platform berbeda (IDN Live dan SHOWROOM) umumnya mengharuskan pengguna membuka banyak tab terpisah, memicu tabrakan suara, serta terkendala pembatasan akses lintas domain (CORS) pada feed video di browser. Proyek ini menghadirkan satu platform web terpusat yang menyatukan deteksi siaran real-time, pemutaran multi-layar rendah latensi, dan manajemen audio yang nyaman lintas perangkat.',
+    steps: [
+      '<strong>Integrasi API Real-Time Lintas Platform:</strong> Membangun backend Node.js & Express.js untuk menarik status siaran langsung secara simultan dari GraphQL API (IDN Live) dan REST API (SHOWROOM), lengkap dengan pemetaan profil, jumlah penonton aktif, serta tombol "Tonton Semua Live" satu klik.',
+      '<strong>Arsitektur Server Proxy Video (HLS):</strong> Merancang endpoint proxy khusus pada server backend untuk memproses manifest streaming video secara aman dan mengatasi kendala pembatasan CORS di browser tanpa mengorbankan kestabilan pemutaran.',
+      '<strong>Pemutar Multi-Layar & Tata Letak Adaptif:</strong> Mengimplementasikan pemutar HLS.js berlatensi rendah dengan pilihan tata letak grid dinamis (Auto Grid, 1x1, 1x2, 3-Fokus, 2x2, 3x2, 3x3 hingga 10 layar simultan) serta fitur sinkronisasi detik pemutaran antar-layar.',
+      '<strong>Kontrol Audio Cerdas & Antarmuka Responsif:</strong> Menyediakan fitur Solo Audio (fokus ke satu layar dan otomatis membisukan layar lain), pengatur volume independen per layar, panel Live Chat, pintasan keyboard, serta desain responsif desktop dan smartphone yang siap di-deploy ke cloud (Vercel).'
+    ],
+    impact: 'Menghasilkan aplikasi web full-stack siap pakai (terpublikasi di repositori GitHub & siap deploy di Vercel) yang membuktikan kemampuan merancang arsitektur client-server, integrasi API real-time, penanganan media streaming, hingga optimalisasi pengalaman pengguna (UI/UX) lintas perangkat.',
+    visuals: [
+      {
+        src: 'assets/projects/multiview_grid_8.png',
+        title: 'Antarmuka Multi-View 8 Siaran Langsung Simultan',
+        desc: 'Tampilan nyata aplikasi web saat memutar 8 siaran IDN Live secara bersamaan dalam satu layar penuh. Menampilkan bilah navigasi real-time (penghitung live per platform, carousel avatar aktif, pemilih layout, sinkronisasi layar) serta kontrol volume independen di setiap jendela video.'
+      },
+      {
+        src: 'assets/projects/multiview_modal_live.png',
+        title: 'Panel Deteksi Live Real-Time & Input Custom URL',
+        desc: 'Modal interaktif "Tambah Stream ke Multi-View" yang secara otomatis mendeteksi daftar siaran aktif beserta jumlah penonton secara real-time melalui API, dilengkapi indikator status tontonan dan tab Custom URL / Room ID untuk menambahkan tautan stream secara manual.'
+      },
+      {
+        src: 'assets/projects/multiview_layout_3x2.png',
+        title: 'Mode Tata Letak Grid Adaptif (Layout 3x2) & Notifikasi Live',
+        desc: 'Tampilan tata letak multi-kolom (Layout 3x2) yang menampilkan video berorientasi potret maupun lanskap secara proporsional di dalam bingkai seragam, lengkap dengan bilah notifikasi siaran aktif dan tombol Sinkron Semua.'
+      }
+    ]
   }
 ];
 
@@ -308,7 +343,7 @@ function renderProjects(filter = 'all') {
 
   const filtered = filter === 'all' 
     ? projects 
-    : projects.filter(p => p.category === filter || (filter === 'erp' && p.category === 'fiori'));
+    : projects.filter(p => p.category === filter || (filter === 'erp' && p.category === 'fiori') || (filter === 'fiori' && p.category === 'web'));
 
   filtered.forEach(p => {
     const card = document.createElement('div');
